@@ -2,31 +2,35 @@ import './portfolio.css'
 import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 
+const homeUrl = 'https://aidanquach.dev/'
+const title = 'Aidan Quach | Portfolio'
+const description = 'Aidan Quach is a computer science student at the University of Florida. Explore his experience and projects, including WebBench and Quanthacks.'
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://aidanquach.dev'),
-  title: 'Aidan Quach - Portfolio',
-  description: 'incoming at palantir & rippling · previously at raymond james & afterquery',
+  metadataBase: new URL(homeUrl),
+  title,
+  description,
+  alternates: { canonical: homeUrl },
   openGraph: {
-    title: 'Aidan Quach - Portfolio',
-    description: 'incoming at palantir & rippling · previously at raymond james & afterquery',
-    url: 'https://aidanquach.dev',
+    title,
+    description,
+    url: homeUrl,
     siteName: 'Aidan Quach',
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'Aidan Quach - incoming at palantir & rippling · previously at raymond james & afterquery',
-      },
-    ],
+    locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aidan Quach - Portfolio',
-    description: 'incoming at palantir & rippling · previously at raymond james & afterquery',
-    images: ['/opengraph-image'],
+    title,
+    description,
   },
+}
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Aidan Quach',
+  url: homeUrl,
 }
 
 export const viewport: Viewport = {
@@ -43,6 +47,7 @@ export default function RootLayout({
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.theme=localStorage.getItem('aq-portfolio-theme')==='light'?'light':'dark'}catch(e){}" }} /></head>
       <body className="transcript">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
         {children}
         <Analytics />
       </body>
